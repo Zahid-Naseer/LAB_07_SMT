@@ -1,4 +1,6 @@
-﻿IF DB_ID(N'BMS_Db1') IS NULL
+-- Books Management System (SMT Lab 7)
+-- Safe to run again: database and table are created only if they do not exist.
+IF DB_ID(N'BMS_Db1') IS NULL
     CREATE DATABASE BMS_Db1;
 GO
 
@@ -17,3 +19,8 @@ CREATE TABLE dbo.books
     category NVARCHAR(50) NULL
 );
 GO
+
+-- Optional sample data (uncomment to insert):
+-- INSERT INTO dbo.books (title, author, description, publisher, status, category) VALUES
+-- (N'Clean Code', N'Robert C. Martin', N'Handbook of agile software craftsmanship', N'Prentice Hall', N'Available', N'Programming'),
+-- (N'Database System Concepts', N'Silberschatz', N'Introduction to database systems', N'McGraw Hill', N'Issued', N'Databases');

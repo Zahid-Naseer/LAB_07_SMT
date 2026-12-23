@@ -1,0 +1,57 @@
+@page
+@model Book_Management_System.Pages.Books.IndexModel
+@{
+    ViewData["Title"] = "Books";
+}
+
+<h1>Books Management</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Add New Book</a>
+</p>
+
+@if (Model.Books.Count == 0)
+{
+    <div class="alert alert-info">
+        No books found. Add your first book.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Publisher</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model.Books)
+                {
+                    <tr>
+                        <td>@book.Id</td>
+                        <td>@book.Title</td>
+                        <td>@book.Author</td>
+                        <td>@book.Category</td>
+                        <td>@book.Publisher</td>
+                        <td>@book.Status</td>
+                        <td>
+                            <a asp-page="Details" asp-route-id="@book.Id"
+                               class="btn btn-sm btn-info">Details</a>
+                            <a asp-page="Edit" asp-route-id="@book.Id"
+                               class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-page="Delete" asp-route-id="@book.Id"
+                               class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
